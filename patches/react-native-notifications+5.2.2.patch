@@ -1,0 +1,13 @@
+diff --git a/lib/android/app/build.gradle b/lib/android/app/build.gradle
+index abc123..def456 100644
+--- a/lib/android/app/build.gradle
++++ b/lib/android/app/build.gradle
+@@ -1,6 +1,9 @@
+ apply plugin: 'com.android.library'
+ 
+ android {
++    namespace "com.wix.reactnativenotifications"
++    
+     compileSdkVersion rootProject.hasProperty('compileSdkVersion') ? rootProject.compileSdkVersion : 29
+     defaultConfig {
+         minSdkVersion rootProject.hasProperty('minSdkVersion') ? rootProject.minSdkVersion : 16

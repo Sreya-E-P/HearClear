@@ -1,0 +1,26 @@
+rootProject.name = 'HearClearAzure'
+
+// 1. Core App
+include ':app'
+
+// 2. The React Native Gradle Plugin (Crucial for 0.72+)
+includeBuild('../node_modules/@react-native/gradle-plugin')
+
+// 3. AUTO-LINKING PATH FIXER
+// This looks for the file and tells you EXACTLY where it is if it fails
+def findNativeModules() {
+    def path = "../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"
+    def nativeModulesFile = new File(rootProject.projectDir, path)
+    
+    if (!nativeModulesFile.exists()) {
+        throw new GradleException(
+            "CRITICAL ERROR: native_modules.gradle not found!\n" +
+            "Looked at: ${nativeModulesFile.absolutePath}\n" +
+            "Please run 'npm install' in the root folder (HEARCLEAR) and try again."
+        )
+    }
+    return nativeModulesFile
+}
+
+apply from: findNativeModules()
+applyNativeModulesSettingsGradle(settings)

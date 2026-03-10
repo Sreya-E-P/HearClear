@@ -1,0 +1,81 @@
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+# Enables Flipper.
+#
+# Note that if you have use_frameworks! enabled, Flipper will not work and
+# you should disable these next few lines.
+# use_flipper!
+# post_install do |installer|
+#   flipper_post_install(installer)
+# end
+
+target 'HearClearAzure' do
+  config = use_native_modules!
+  
+  # Flags change depending on the env values.
+  flags = get_default_flags()
+  
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # Hermes is now enabled by default. Disable by setting this flag to false.
+    :hermes_enabled => true,
+    :fabric_enabled => flags[:fabric_enabled],
+    # Enables Flipper.
+    #
+    # Note that if you have use_frameworks! enabled, Flipper will not work and
+    # you should disable the next line.
+    # :flipper_configuration => flipper_config,
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+  
+  # Add additional pods for Azure and other services
+  pod 'ReactNativeAudioStreaming', :path => '../node_modules/react-native-audio-streaming'
+  
+  # Audio processing
+  pod 'RNAudioRecord', :path => '../node_modules/react-native-audio-record'
+  
+  # Bluetooth
+  pod 'react-native-ble-plx', :path => '../node_modules/react-native-ble-plx'
+  
+  # Notifications
+  
+  
+  # Vector icons
+  pod 'RNVectorIcons', :path => '../node_modules/react-native-vector-icons'
+  
+  # Config
+  pod 'RNConfig', :path => '../node_modules/react-native-config'
+  
+  target 'HearClearAzureTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+  
+  post_install do |installer|
+    react_native_post_install(installer)
+    
+    # Workaround for Xcode 14.3
+    __apply_Xcode_12_5_M1_post_install_workaround(installer)
+    
+    # Fix for iOS build issues
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+      end
+      
+      # Fix for React-RCTAppDelegate
+      if target.name == 'React-RCTAppDelegate'
+        target.build_configurations.each do |config|
+          config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+          config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'RCT_NEW_ARCH_ENABLED=1'
+        end
+      end
+    end
+  end
+end

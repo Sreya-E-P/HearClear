@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext traffic for Azure services -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">*.microsoft.com</domain>
+        <domain includeSubdomains="true">*.azure.com</domain>
+        <domain includeSubdomains="true">*.azure-api.net</domain>
+        <domain includeSubdomains="true">*.cognitive.microsoft.com</domain>
+        <domain includeSubdomains="true">*.cognitiveservices.azure.com</domain>
+    </domain-config>
+    
+    <!-- Base configuration -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

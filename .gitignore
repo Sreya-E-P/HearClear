@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Android build files
+android/app/build/
+*.apk
+
+# Node modules
+node_modules/
+
+# iOS builds
+ios/Pods/
+ios/build/
